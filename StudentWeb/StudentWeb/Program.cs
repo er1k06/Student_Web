@@ -17,7 +17,10 @@ namespace StudentWeb
                 options.UseSqlServer(connectionString));
             builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
-            builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true)
+            builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
+            {
+                ConfigureIdentyOptions(builder.Configuration, options);
+            })
                
                 .AddRoles<ApplicationRole>()
                 .AddEntityFrameworkStores<StudentWebDbContext>();
@@ -62,6 +65,24 @@ namespace StudentWeb
             app.MapRazorPages();
 
             app.Run();
+        }
+        private static void ConfigureIdentyOptions(ConfigurationManager configuration, IdentityOptions options)
+        {
+            options.SignIn.RequireConfirmedAccount = configuration
+                .GetValue<bool>("IdentitySettings:SignIn:RequireConfirmedAccount");
+            options.Password.RequireDigit = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireDigit");
+            options.Password.RequireLowercase = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireLowercase");
+            options.Password.RequireUppercase = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireUppercase");
+            options.Password.RequireNonAlphanumeric = configuration
+                .GetValue<bool>("IdentitySettings:Password:RequireNonAlphanumeric");
+            options.Password.RequiredLength = configuration
+                .GetValue<int>("IdentitySettings:Password:RequiredLength");
+
+            options.User.RequireUniqueEmail = configuration
+                .GetValue<bool>("IdentitySettings:User:RequireUniqueEmail");
         }
     }
 }
