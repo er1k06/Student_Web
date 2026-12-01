@@ -2,7 +2,7 @@
 
 namespace StudentWeb.Controllers
 {
-    public class TasksController : Controller
+    public class TasksController : BaseController
     {
         public IActionResult Index()
         {

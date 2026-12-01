@@ -3,7 +3,7 @@ using StudentWeb.Services.Interfaces;
 
 namespace StudentWeb.Controllers
 {
-    public class EventController : Controller
+    public class EventController : BaseController
     {
         private readonly IEventService eventService;
 

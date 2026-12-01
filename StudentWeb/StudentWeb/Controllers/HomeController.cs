@@ -2,10 +2,11 @@
 namespace StudentWeb.Controllers
 {
     using System.Diagnostics;
+    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
     using StudentWeb.Models;
 
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
         private readonly ILogger<HomeController> _logger;
 
@@ -13,7 +14,7 @@ namespace StudentWeb.Controllers
         {
             _logger = logger;
         }
-
+        [AllowAnonymous]
         [HttpGet]
         public IActionResult Index()
         {
@@ -24,6 +25,8 @@ namespace StudentWeb.Controllers
         {
             return View();
         }
+
+        [AllowAnonymous]
         [HttpGet]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()

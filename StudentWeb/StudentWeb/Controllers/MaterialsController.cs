@@ -2,7 +2,7 @@
 
 namespace StudentWeb.Controllers
 {
-    public class MaterialsController : Controller
+    public class MaterialsController : BaseController
     {
         public IActionResult Index()
         {
