@@ -24,7 +24,7 @@ namespace StudentWeb.Controllers
         {
             return View();
         }
-
+        [HttpGet]
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {

@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using StudentWeb.Data;
 using StudentWeb.Data.Models;
+using StudentWeb.Services;
+using StudentWeb.Services.Interfaces;
 
 namespace StudentWeb
 {
@@ -36,6 +38,7 @@ namespace StudentWeb
                 options.AccessDeniedPath = "/Identity/Account/AccessDenied";
             });
             builder.Services.AddControllersWithViews();
+            builder.Services.AddScoped<IEventService, EventService>();
 
             var app = builder.Build();
 
