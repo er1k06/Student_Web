@@ -273,6 +273,58 @@ namespace StudentWeb.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Events");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1111111-1111-1111-1111-111111111111"),
+                            Description = "Conference dedicated to modern technologies, software development and innovation.",
+                            ImageUrl = "/images/events/tech-conference.jpg",
+                            IsDeleted = false,
+                            Location = "Plovdiv, Bulgaria",
+                            Name = "Tech Conference 2027",
+                            StartDate = new DateTime(2027, 3, 15, 10, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("a2222222-2222-2222-2222-222222222222"),
+                            Description = "A practical workshop covering HTML, CSS, JavaScript and ASP.NET Core.",
+                            ImageUrl = "/images/events/web-workshop.jpg",
+                            IsDeleted = false,
+                            Location = "Sofia, Bulgaria",
+                            Name = "Web Development Workshop",
+                            StartDate = new DateTime(2027, 4, 10, 11, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("a3333333-3333-3333-3333-333333333333"),
+                            Description = "A programming competition where students can demonstrate their coding and problem-solving skills.",
+                            ImageUrl = "/images/events/programming-contest.jpg",
+                            IsDeleted = false,
+                            Location = "Plovdiv University, Bulgaria",
+                            Name = "Student Programming Contest",
+                            StartDate = new DateTime(2027, 5, 5, 9, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("a4444444-4444-4444-4444-444444444444"),
+                            Description = "An introductory seminar about artificial intelligence, machine learning and their real-world applications.",
+                            ImageUrl = "/images/events/ai-seminar.jpg",
+                            IsDeleted = false,
+                            Location = "Varna, Bulgaria",
+                            Name = "AI and Machine Learning Seminar",
+                            StartDate = new DateTime(2027, 6, 12, 14, 0, 0, 0, DateTimeKind.Unspecified)
+                        },
+                        new
+                        {
+                            Id = new Guid("a5555555-5555-5555-5555-555555555555"),
+                            Description = "A meetup for game development enthusiasts interested in Unity, C# and modern game design.",
+                            ImageUrl = "/images/events/game-development.jpg",
+                            IsDeleted = false,
+                            Location = "Burgas, Bulgaria",
+                            Name = "Game Development Meetup",
+                            StartDate = new DateTime(2027, 7, 20, 16, 0, 0, 0, DateTimeKind.Unspecified)
+                        });
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>
