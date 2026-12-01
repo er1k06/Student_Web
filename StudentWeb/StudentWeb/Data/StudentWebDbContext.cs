@@ -9,5 +9,6 @@
             : base(options)
         {
         }
+        public virtual DbSet<Event> Events { get; set; } = null!;
     }
 }
