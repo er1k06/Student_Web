@@ -41,7 +41,7 @@ namespace StudentWeb.Controllers
 
             return RedirectToAction(nameof(Index));
         }
-
+        [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
