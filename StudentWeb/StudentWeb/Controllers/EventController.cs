@@ -41,5 +41,54 @@ namespace StudentWeb.Controllers
 
             return RedirectToAction(nameof(Index));
         }
+
+        [HttpGet]
+        public async Task<IActionResult> Details(Guid id)
+        {
+            var eventModel = await eventService.GetEventDetailsAsync(id);
+
+            if (eventModel == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> Edit(Guid id)
+        {
+            var eventModel = await eventService.GetEventForEditAsync(id);
+
+            if (eventModel == null)
+            {
+                return NotFound();
+            }
+
+            return View(eventModel);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(EditEventViewModel model)
+        {
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            await eventService.EditEventAsync(model);
+
+            return RedirectToAction(nameof(Details), new { id = model.Id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(Guid id)
+        {
+            await eventService.DeleteEventAsync(id);
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }

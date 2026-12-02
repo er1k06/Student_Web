@@ -50,5 +50,70 @@ namespace StudentWeb.Services
             await context.Events.AddAsync(newEvent);
             await context.SaveChangesAsync();
         }
+        public async Task<EventDetailsViewModel?> GetEventDetailsAsync(Guid id)
+        {
+            return await context.Events
+                .Where(e => e.Id == id && !e.IsDeleted)
+                .Select(e => new EventDetailsViewModel
+                {
+                    Id = e.Id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    StartDate = e.StartDate,
+                    Location = e.Location,
+                    ImageUrl = e.ImageUrl
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task<EditEventViewModel?> GetEventForEditAsync(Guid id)
+        {
+            return await context.Events
+                .Where(e => e.Id == id && !e.IsDeleted)
+                .Select(e => new EditEventViewModel
+                {
+                    Id = e.Id,
+                    Name = e.Name,
+                    Description = e.Description,
+                    StartDate = e.StartDate,
+                    Location = e.Location,
+                    ImageUrl = e.ImageUrl
+                })
+                .FirstOrDefaultAsync();
+        }
+
+        public async Task EditEventAsync(EditEventViewModel model)
+        {
+            var eventToEdit = await context.Events
+                .FirstOrDefaultAsync(e => e.Id == model.Id && !e.IsDeleted);
+
+            if (eventToEdit == null)
+            {
+                return;
+            }
+
+            eventToEdit.Name = model.Name;
+            eventToEdit.Description = model.Description;
+            eventToEdit.StartDate = model.StartDate;
+            eventToEdit.Location = model.Location;
+            eventToEdit.ImageUrl = model.ImageUrl;
+
+            await context.SaveChangesAsync();
+        }
+
+        public async Task DeleteEventAsync(Guid id)
+        {
+            var eventToDelete = await context.Events
+                .FirstOrDefaultAsync(e => e.Id == id && !e.IsDeleted);
+
+            if (eventToDelete == null)
+            {
+                return;
+            }
+
+            eventToDelete.IsDeleted = true;
+
+            await context.SaveChangesAsync();
+        }
     }
 }
