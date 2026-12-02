@@ -1,10 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-using StudentWeb.Data;
-using StudentWeb.Services.Interfaces;
-using StudentWeb.ViewModels.Event;
-
+﻿
 namespace StudentWeb.Services
 {
+    using Microsoft.EntityFrameworkCore;
+    using StudentWeb.Data;
+    using StudentWeb.Services.Interfaces;
+    using StudentWeb.ViewModels.Event;
+
+
     public class EventService : IEventService
     {
         private readonly StudentWebDbContext context;
@@ -31,6 +33,22 @@ namespace StudentWeb.Services
                 .ToListAsync();
 
             return events;
+        }
+        public async Task AddEventAsync(CreateEventViewModel model)
+        {
+            var newEvent = new Data.Models.Event
+            {
+                Id = Guid.NewGuid(),
+                Name = model.Name,
+                Description = model.Description,
+                StartDate = model.StartDate,
+                Location = model.Location,
+                ImageUrl = model.ImageUrl,
+                IsDeleted = false
+            };
+
+            await context.Events.AddAsync(newEvent);
+            await context.SaveChangesAsync();
         }
     }
 }

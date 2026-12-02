@@ -75,5 +75,13 @@
             <p class="text-muted">Check back later for new events.</p>
         </div>
     }
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="text-center mt-5">
+            <a href="@Url.Action("Add", "Event")" class="btn btn-success btn-lg">
+                Create New Event
+            </a>
+        </div>
+    }
 
 </div>
