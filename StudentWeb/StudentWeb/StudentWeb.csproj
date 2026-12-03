@@ -22,6 +22,7 @@
 
   <ItemGroup>
     <Folder Include="wwwroot\lib\qrcode\" />
+    <Folder Include="wwwroot\uploads\materials\" />
   </ItemGroup>
 
 </Project>
