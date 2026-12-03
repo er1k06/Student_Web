@@ -3,6 +3,8 @@
     using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
     using Microsoft.EntityFrameworkCore;
     using StudentWeb.Data.Models;
+    using StudentWeb.Models;
+
     public class StudentWebDbContext : IdentityDbContext<ApplicationUser, ApplicationRole, Guid>
     {
         public StudentWebDbContext(DbContextOptions<StudentWebDbContext> options)
@@ -10,6 +12,7 @@
         {
         }
         public virtual DbSet<Event> Events { get; set; } = null!;
+        public virtual DbSet<Message> Messages { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

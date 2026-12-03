@@ -26,7 +26,7 @@ namespace StudentWeb
                
                 .AddRoles<ApplicationRole>()
                 .AddEntityFrameworkStores<StudentWebDbContext>();
-
+ 
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.Cookie.HttpOnly = true;
@@ -39,6 +39,9 @@ namespace StudentWeb
             });
             builder.Services.AddControllersWithViews();
             builder.Services.AddScoped<IEventService, EventService>();
+
+            builder.Services.AddHttpContextAccessor();
+            builder.Services.AddScoped<IMessageService, MessageService>();
 
             var app = builder.Build();
 

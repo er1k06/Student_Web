@@ -1,12 +1,38 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using StudentWeb.Services.Interfaces;
 
 namespace StudentWeb.Controllers
 {
+    [Authorize]
     public class BlogController : BaseController
     {
-        public IActionResult Index()
+        private readonly IMessageService messageService;
+
+        public BlogController(IMessageService messageService)
         {
-            return View();
+            this.messageService = messageService;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var model = await messageService.GetMessagesAsync();
+
+            return View(model);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Send(string messageText)
+        {
+            if (string.IsNullOrWhiteSpace(messageText))
+            {
+                return RedirectToAction(nameof(Index));
+            }
+
+            await messageService.SendMessageAsync(messageText);
+
+            return RedirectToAction(nameof(Index));
         }
     }
 }
