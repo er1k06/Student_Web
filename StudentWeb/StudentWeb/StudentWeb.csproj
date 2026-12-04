@@ -21,6 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Folder Include="wwwroot\images\events\" />
     <Folder Include="wwwroot\lib\qrcode\" />
     <Folder Include="wwwroot\uploads\materials\" />
   </ItemGroup>

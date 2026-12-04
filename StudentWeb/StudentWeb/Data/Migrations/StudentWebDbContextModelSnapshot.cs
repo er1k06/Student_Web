@@ -272,7 +272,7 @@ namespace StudentWeb.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Events");
+                    b.ToTable("Events", (string)null);
 
                     b.HasData(
                         new
@@ -366,7 +366,7 @@ namespace StudentWeb.Migrations
 
                     b.HasIndex("UploaderId");
 
-                    b.ToTable("Materials");
+                    b.ToTable("Materials", (string)null);
                 });
 
             modelBuilder.Entity("StudentWeb.Models.Message", b =>
@@ -389,7 +389,7 @@ namespace StudentWeb.Migrations
 
                     b.HasIndex("SenderId");
 
-                    b.ToTable("Messages");
+                    b.ToTable("Messages", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<System.Guid>", b =>

@@ -5,15 +5,64 @@ namespace StudentWeb.Services
     using StudentWeb.Data;
     using StudentWeb.Services.Interfaces;
     using StudentWeb.ViewModels.Event;
+    using System;
 
 
     public class EventService : IEventService
     {
+        private readonly IWebHostEnvironment environment;
+
+        public EventService(
+            StudentWebDbContext context,
+            IWebHostEnvironment environment)
+        {
+            this.context = context;
+            this.environment = environment;
+        }
         private readonly StudentWebDbContext context;
 
         public EventService(StudentWebDbContext context)
         {
             this.context = context;
+        }
+        private async Task<string?> UploadImageAsync(IFormFile? imageFile)
+        {
+            if (imageFile == null || imageFile.Length == 0)
+            {
+                return null;
+            }
+
+            var allowedExtensions = new[] { ".jpg", ".jpeg", ".png" };
+
+            var extension = Path.GetExtension(imageFile.FileName).ToLowerInvariant();
+
+            if (!allowedExtensions.Contains(extension))
+            {
+                throw new InvalidOperationException("Only JPG, JPEG and PNG images are allowed.");
+            }
+
+            if (imageFile.Length > 5 * 1024 * 1024)
+            {
+                throw new InvalidOperationException("Image size cannot exceed 5 MB.");
+            }
+
+            var imagesFolder = Path.Combine(
+                environment.WebRootPath,
+                "images",
+                "events");
+
+            Directory.CreateDirectory(imagesFolder);
+
+            var fileName = $"{Guid.NewGuid()}{extension}";
+
+            var filePath = Path.Combine(imagesFolder, fileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await imageFile.CopyToAsync(fileStream);
+            }
+
+            return $"/images/events/{fileName}";
         }
 
         public async Task<IEnumerable<AllEventsIndexViewModel>> GetAllEventsAsync()
@@ -36,6 +85,8 @@ namespace StudentWeb.Services
         }
         public async Task AddEventAsync(CreateEventViewModel model)
         {
+            var imageUrl = await UploadImageAsync(model.ImageFile);
+
             var newEvent = new Data.Models.Event
             {
                 Id = Guid.NewGuid(),
@@ -43,7 +94,7 @@ namespace StudentWeb.Services
                 Description = model.Description,
                 StartDate = model.StartDate,
                 Location = model.Location,
-                ImageUrl = model.ImageUrl,
+                ImageUrl = imageUrl,
                 IsDeleted = false
             };
 
@@ -96,7 +147,35 @@ namespace StudentWeb.Services
             eventToEdit.Description = model.Description;
             eventToEdit.StartDate = model.StartDate;
             eventToEdit.Location = model.Location;
-            eventToEdit.ImageUrl = model.ImageUrl;
+
+            if (model.ImageFile != null && model.ImageFile.Length > 0)
+            {
+                var oldImageUrl = eventToEdit.ImageUrl;
+
+                var newImageUrl = await UploadImageAsync(model.ImageFile);
+
+                eventToEdit.ImageUrl = newImageUrl;
+
+                await context.SaveChangesAsync();
+
+                if (!string.IsNullOrEmpty(oldImageUrl))
+                {
+                    var oldFileName = Path.GetFileName(oldImageUrl);
+
+                    var oldFilePath = Path.Combine(
+                        environment.WebRootPath,
+                        "images",
+                        "events",
+                        oldFileName);
+
+                    if (System.IO.File.Exists(oldFilePath))
+                    {
+                        System.IO.File.Delete(oldFilePath);
+                    }
+                }
+
+                return;
+            }
 
             await context.SaveChangesAsync();
         }
@@ -111,9 +190,27 @@ namespace StudentWeb.Services
                 return;
             }
 
+            var imageUrl = eventToDelete.ImageUrl;
+
             eventToDelete.IsDeleted = true;
 
             await context.SaveChangesAsync();
+
+            if (!string.IsNullOrEmpty(imageUrl))
+            {
+                var fileName = Path.GetFileName(imageUrl);
+
+                var filePath = Path.Combine(
+                    environment.WebRootPath,
+                    "images",
+                    "events",
+                    fileName);
+
+                if (System.IO.File.Exists(filePath))
+                {
+                    System.IO.File.Delete(filePath);
+                }
+            }
         }
     }
 }

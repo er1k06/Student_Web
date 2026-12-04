@@ -79,7 +79,7 @@
 
             await eventService.EditEventAsync(model);
 
-            return RedirectToAction(nameof(Details), new { id = model.Id });
+            return RedirectToAction(nameof(Index));
         }
 
         [HttpPost]

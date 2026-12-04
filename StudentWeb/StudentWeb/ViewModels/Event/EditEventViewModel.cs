@@ -20,5 +20,6 @@ namespace StudentWeb.ViewModels.Event
         public string Location { get; set; } = null!;
 
         public string? ImageUrl { get; set; }
+        public IFormFile? ImageFile { get; set; }
     }
 }

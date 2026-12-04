@@ -1,5 +1,6 @@
 ﻿using StudentWeb.Constants;
 using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 
 namespace StudentWeb.ViewModels.Event
 {
@@ -20,7 +21,6 @@ namespace StudentWeb.ViewModels.Event
         [MaxLength(200)]
         public string Location { get; set; } = null!;
 
-        [MaxLength(500)]
-        public string? ImageUrl { get; set; }
+        public IFormFile? ImageFile { get; set; }
     }
 }
