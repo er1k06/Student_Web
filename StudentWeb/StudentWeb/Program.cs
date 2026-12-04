@@ -43,6 +43,8 @@ namespace StudentWeb
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IMessageService, MessageService>();
 
+            builder.Services.AddScoped<IMaterialService, MaterialService>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
