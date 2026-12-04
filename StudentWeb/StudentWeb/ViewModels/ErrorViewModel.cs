@@ -1,4 +1,4 @@
-namespace StudentWeb.Models
+namespace StudentWeb.ViewModels
 {
     public class ErrorViewModel
     {

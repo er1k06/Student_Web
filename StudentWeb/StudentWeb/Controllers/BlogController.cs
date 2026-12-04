@@ -1,9 +1,9 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using StudentWeb.Services.Interfaces;
-
-namespace StudentWeb.Controllers
+﻿namespace StudentWeb.Controllers
 {
+    using Microsoft.AspNetCore.Authorization;
+    using Microsoft.AspNetCore.Mvc;
+    using StudentWeb.Services.Interfaces;
+
     [Authorize]
     public class BlogController : BaseController
     {

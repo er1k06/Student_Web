@@ -1,10 +1,10 @@
-﻿using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
-using StudentWeb.Services.Interfaces;
-using StudentWeb.ViewModels.Event;
-
-namespace StudentWeb.Controllers
+﻿namespace StudentWeb.Controllers
 {
+    using Microsoft.AspNetCore.Authorization;
+    using Microsoft.AspNetCore.Mvc;
+    using StudentWeb.Services.Interfaces;
+    using StudentWeb.ViewModels.Event;
+
     public class EventController : BaseController
     {
         private readonly IEventService eventService;
