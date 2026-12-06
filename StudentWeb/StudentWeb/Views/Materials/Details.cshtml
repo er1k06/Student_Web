@@ -1,5 +1,56 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
+﻿```cshtml
+@using StudentWeb.ViewModels.Material
+@model MaterialViewModel
+
 @{
+    ViewData["Title"] = "Material Details";
 }
+
+<div class="container mt-5">
+    <div class="card shadow-sm mx-auto" style="max-width: 750px;">
+
+        <div class="card-header text-white" style="background-color: #6f42c1;">
+            <h3 class="mb-0">@Model.Title</h3>
+        </div>
+
+        <div class="card-body">
+
+            <p>
+                <strong>Description:</strong><br />
+                @Model.Description
+            </p>
+
+            <hr />
+
+            <p><strong>Category:</strong> @Model.Category</p>
+            <p><strong>Uploaded by:</strong> @Model.UploaderName</p>
+            <p><strong>Uploaded on:</strong> @Model.UploadedOn.ToLocalTime().ToString("dd.MM.yyyy HH:mm")</p>
+            <p><strong>File name:</strong> @Model.FileName</p>
+
+            <hr />
+
+            <div class="d-flex gap-2 flex-wrap">
+                <a href="@Model.FilePath"
+                   class="btn btn-primary"
+                   download="@Model.FileName">
+                    Download Material
+                </a>
+
+                <a asp-controller="Materials"
+                   asp-action="Edit"
+                   asp-route-id="@Model.Id"
+                   class="btn btn-warning">
+                    Edit
+                </a>
+
+                <a asp-controller="Materials"
+                   asp-action="Index"
+                   class="btn btn-secondary">
+                    Back
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+```
