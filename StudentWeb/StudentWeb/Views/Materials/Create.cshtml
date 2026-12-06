@@ -30,6 +30,7 @@
                         </div>
 
                         <div class="mb-4">
+                            <i class="bi bi-type"></i>
                             <label asp-for="Title"
                                    class="form-label fw-semibold">
                                 Material Title
@@ -47,6 +48,7 @@
                         <div class="mb-4">
                             <label asp-for="Description"
                                    class="form-label fw-semibold">
+                                <i class="bi bi-card-text"></i>
                                 Description
                             </label>
 
@@ -79,6 +81,7 @@
                         <div class="mb-4">
                             <label asp-for="File"
                                    class="form-label fw-semibold">
+                                <i class="bi bi-folder2-open"></i>
                                 Upload File
                             </label>
 
@@ -102,13 +105,13 @@
                             <a asp-controller="Materials"
                                asp-action="Index"
                                class="btn btn-outline-secondary px-4">
-                                <i class="fas fa-arrow-left me-2"></i>
+                                <i class="bi bi-arrow-left-circle"></i>
                                 Back
                             </a>
 
                             <button type="submit"
                                     class="btn btn-primary px-4">
-                                <i class="fas fa-plus me-2"></i>
+                                <i class="bi bi-plus-circle"></i>
                                 Add Material
                             </button>
 
@@ -122,33 +125,6 @@
         </div>
     </div>
 </div>
-
-<style>
-    .create-material-card {
-        border-radius: 14px;
-    }
-
-    .form-control {
-        border-radius: 8px;
-        padding: 10px 12px;
-        border-color: #dee2e6;
-    }
-
-    .form-control:focus {
-        border-color: #7952b3;
-        box-shadow: 0 0 0 0.2rem rgba(121, 82, 179, 0.15);
-    }
-
-    .btn-primary {
-        background-color: #7952b3;
-        border-color: #7952b3;
-    }
-
-    .btn-primary:hover {
-        background-color: #624093;
-        border-color: #624093;
-    }
-</style>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />

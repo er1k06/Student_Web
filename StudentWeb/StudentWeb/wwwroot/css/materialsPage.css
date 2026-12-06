@@ -48,3 +48,28 @@
         border-color: #7952b3;
         color: white;
     }
+.create-material-card {
+    border-radius: 14px;
+}
+
+.form-control {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border-color: #dee2e6;
+}
+
+    .form-control:focus {
+        border-color: #7952b3;
+        box-shadow: 0 0 0 0.2rem rgba(121, 82, 179, 0.15);
+    }
+
+.btn-primary {
+    background-color: #7952b3;
+    border-color: #7952b3;
+}
+
+    .btn-primary:hover {
+        background-color: #624093;
+        border-color: #624093;
+    }
+
