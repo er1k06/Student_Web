@@ -59,6 +59,7 @@
                 return RedirectToAction(nameof(Index));
             }
 
+        
             [HttpGet]
             public async Task<IActionResult> Edit(Guid id)
             {
@@ -77,6 +78,8 @@
                     Category = material.Category
                 };
 
+                ViewBag.CurrentFileName = material.FileName;
+
                 return View(model);
             }
 
@@ -86,6 +89,10 @@
             {
                 if (!ModelState.IsValid)
                 {
+                    var material = await materialService.GetMaterialByIdAsync(model.Id);
+
+                    ViewBag.CurrentFileName = material?.FileName;
+
                     return View(model);
                 }
 
