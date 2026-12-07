@@ -25,10 +25,11 @@
         public const string MaterialDescriptionRequired = "Material description is required.";
         public const string MaterialFileRequired = "Material file is required.";
         public const string MaterialCategoryRequired = "Material category is required.";
-        public const string MaterialFileTypeInvalid = "Invalid file type. Only PDF, DOCX, and TXT files are allowed.";
-        public const string MaterialFileSizeExceeded = "File size exceeded. Maximum allowed size is 10 MB.";
-        public const string MaterialFileNameTooLong = "File name is too long. Maximum allowed length is 255 characters.";
-        public const string MaterialFilePathTooLong = "File path is too long. Maximum allowed length is 2048 characters.";
         public const string MaterialTitleTooShort = "Material title is too short. Minimum allowed length is 5 characters.";
+        public const string MaterialTitleTooLong = "Material title is too long. Maximum allowed length is 100 characters.";
+        public const string MaterialDescriptionTooShort = "Material description is too short. Minimum allowed length is 10 characters.";
+        public const string MaterialDescriptionTooLong = "Material description is too long. Maximum allowed length is 500 characters.";
+        public const string MaterialCategoryTooShort = "Material category is too short. Minimum allowed length is 3 characters.";
+        public const string MaterialCategoryTooLong = "Material category is too long. Maximum allowed length is 50 characters.";
     }
 }

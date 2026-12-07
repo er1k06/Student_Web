@@ -6,82 +6,62 @@
 }
 
 <div class="container py-5">
-
-    <div class="mb-4">
-        <h1 class="fw-bold">Add Learning Material</h1>
-        <p class="text-muted">
-            Share useful learning resources with other students.
-        </p>
-    </div>
-
     <div class="row justify-content-center">
         <div class="col-lg-8">
+            <div class="card shadow-sm border-0">
 
-            <div class="card border-0 shadow-sm create-material-card">
-                <div class="card-body p-4 p-md-5">
+                <div class="card-header text-white py-3" style="background-color: #6f42c1;">
+                    <h3 class="mb-0">
+                        <i class="bi bi-journal-plus me-2"></i>
+                        Add Learning Material
+                    </h3>
+                </div>
 
-                    <form asp-controller="Materials"
-                          asp-action="Create"
+                <div class="card-body p-4">
+                    <form asp-action="Create"
+                          asp-controller="Materials"
                           method="post"
                           enctype="multipart/form-data">
 
                         <div asp-validation-summary="ModelOnly"
-                             class="text-danger mb-3">
-                        </div>
+                             class="text-danger mb-3"></div>
 
-                        <div class="mb-4">
+                        <div class="mb-3">
                             <i class="bi bi-type"></i>
-                            <label asp-for="Title"
-                                   class="form-label fw-semibold">
+                            <label asp-for="Title" class="form-label">
                                 Material Title
                             </label>
-
-                            <input asp-for="Title"
-                                   class="form-control"
-                                   placeholder="Enter material title..." />
-
+                            <input asp-for="Title" class="form-control" />
                             <span asp-validation-for="Title"
-                                  class="text-danger small">
-                            </span>
+                                  class="text-danger"></span>
                         </div>
 
-                        <div class="mb-4">
-                            <label asp-for="Description"
-                                   class="form-label fw-semibold">
-                                <i class="bi bi-card-text"></i>
+                        <div class="mb-3">
+                            <i class="bi bi-card-text"></i>
+                            <label asp-for="Description" class="form-label">
                                 Description
                             </label>
-
                             <textarea asp-for="Description"
                                       class="form-control"
-                                      rows="4"
-                                      placeholder="Describe this learning material...">
-                            </textarea>
-
+                                      rows="4"></textarea>
                             <span asp-validation-for="Description"
-                                  class="text-danger small">
-                            </span>
+                                  class="text-danger"></span>
                         </div>
 
-                        <div class="mb-4">
-                            <label asp-for="Category"
-                                   class="form-label fw-semibold">
+                        <div class="mb-3">
+                            <i class="bi bi-tags"></i>
+                            <label asp-for="Category" class="form-label">
                                 Category
                             </label>
-
                             <input asp-for="Category"
-                                   class="form-control"
-                                   placeholder="e.g. Programming, Mathematics, Databases..." />
-
+                                   class="form-control" />
                             <span asp-validation-for="Category"
-                                  class="text-danger small">
-                            </span>
+                                  class="text-danger"></span>
                         </div>
 
                         <div class="mb-4">
-                            <label asp-for="File"
-                                   class="form-label fw-semibold">
-                                <i class="bi bi-folder2-open"></i>
+                            <i class="bi bi-folder2-open"></i>
+                            <label asp-for="File" class="form-label">
                                 Upload File
                             </label>
 
@@ -89,39 +69,30 @@
                                    type="file"
                                    class="form-control" />
 
-                            <div class="form-text">
-                                Select the learning material you want to share.
-                            </div>
-
                             <span asp-validation-for="File"
-                                  class="text-danger small">
-                            </span>
+                                  class="text-danger"></span>
+
+                            <small class="text-muted">
+                                Upload a learning resource for other students.
+                            </small>
                         </div>
 
-                        <hr class="my-4" />
-
-                        <div class="d-flex justify-content-between align-items-center">
-
-                            <a asp-controller="Materials"
-                               asp-action="Index"
-                               class="btn btn-outline-secondary px-4">
-                                <i class="bi bi-arrow-left-circle"></i>
-                                Back
+                        <div class="d-flex justify-content-between">
+                            <a asp-action="Index"
+                               asp-controller="Materials"
+                               class="btn btn-outline-secondary">
+                                Cancel
                             </a>
 
-                            <button type="submit"
-                                    class="btn btn-primary px-4">
-                                <i class="bi bi-plus-circle"></i>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-plus-lg me-1"></i>
                                 Add Material
                             </button>
-
                         </div>
 
                     </form>
-
                 </div>
             </div>
-
         </div>
     </div>
 </div>

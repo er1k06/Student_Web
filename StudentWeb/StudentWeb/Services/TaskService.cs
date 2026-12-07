@@ -59,6 +59,8 @@ namespace StudentWeb.Services
             }
 
             task.Title = model.Title.Trim();
+            task.IsDone = model.IsDone;
+            task.InProgress = model.InProgress;
 
             await context.SaveChangesAsync();
         }

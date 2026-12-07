@@ -1,22 +1,27 @@
 ﻿namespace StudentWeb.ViewModels.Material
 {
-    using System.ComponentModel.DataAnnotations;
     using Microsoft.AspNetCore.Http;
+    using StudentWeb.Constants;
+    using System.ComponentModel.DataAnnotations;
 
     public class EditMaterialViewModel
     {
         [Required]
         public Guid Id { get; set; }
 
-        [Required(ErrorMessage = "Title is required.")]
-        [StringLength(100)]
+        [Required(ErrorMessage = ErrorMessages.MaterialTitleRequired)]
+        [MaxLength(100, ErrorMessage = ErrorMessages.MaterialTitleTooLong)]
+        [MinLength(5, ErrorMessage = ErrorMessages.MaterialTitleTooShort)]
         public string Title { get; set; } = null!;
 
-        [Required(ErrorMessage = "Description is required.")]
-        [StringLength(500)]
+        [Required(ErrorMessage = ErrorMessages.MaterialDescriptionRequired)]
+        [MaxLength(500, ErrorMessage = ErrorMessages.MaterialDescriptionTooLong)]
+        [MinLength(10, ErrorMessage = ErrorMessages.MaterialDescriptionTooShort)]
         public string Description { get; set; } = null!;
 
-        [Required(ErrorMessage = "Please select a category.")]
+        [Required(ErrorMessage = ErrorMessages.MaterialCategoryRequired)]
+        [MaxLength(50, ErrorMessage = ErrorMessages.MaterialCategoryTooLong)]
+        [MinLength(3, ErrorMessage = ErrorMessages.MaterialCategoryTooShort)]
         public string Category { get; set; } = null!;
 
         public IFormFile? File { get; set; }
