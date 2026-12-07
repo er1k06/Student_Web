@@ -4,7 +4,7 @@
 
     public interface IEventService
     {
-        Task<IEnumerable<AllEventsIndexViewModel>> GetAllEventsAsync();
+        Task<EventsPageViewModel> GetAllEventsAsync(int page, int pageSize);
         Task AddEventAsync(CreateEventViewModel model);
         Task<EventDetailsViewModel?> GetEventDetailsAsync(Guid id);
 

@@ -64,14 +64,31 @@
             return $"/images/events/{fileName}";
         }
 
-        public async Task<IEnumerable<AllEventsIndexViewModel>> GetAllEventsAsync()
+        public async Task<EventsPageViewModel> GetAllEventsAsync(int page, int pageSize)
         {
-            var events = await context.Events
+            var query = context.Events
                 .Where(e => !e.IsDeleted)
-                .OrderBy(e => e.StartDate)
-                .Select(static e => new AllEventsIndexViewModel
+                .OrderBy(e => e.StartDate);
+
+            var totalEvents = await query.CountAsync();
+
+            var totalPages = (int)Math.Ceiling(totalEvents / (double)pageSize);
+
+            if (totalPages > 0)
+            {
+                page = Math.Clamp(page, 1, totalPages);
+            }
+            else
+            {
+                page = 1;
+            }
+
+            var events = await query
+                .Skip((page - 1) * pageSize)
+                .Take(pageSize)
+                .Select(e => new AllEventsIndexViewModel
                 {
-                    Id = e.Id.ToString(), // Fix: Convert Guid to string
+                    Id = e.Id,
                     Name = e.Name,
                     Description = e.Description,
                     StartDate = e.StartDate,
@@ -80,7 +97,12 @@
                 })
                 .ToListAsync();
 
-            return events;
+            return new EventsPageViewModel
+            {
+                Events = events,
+                CurrentPage = page,
+                TotalPages = totalPages
+            };
         }
         public async Task AddEventAsync(CreateEventViewModel model)
         {

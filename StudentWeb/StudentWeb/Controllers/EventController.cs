@@ -16,11 +16,13 @@
 
         [AllowAnonymous]
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(int page = 1)
         {
-            var events = await eventService.GetAllEventsAsync();
+            const int pageSize = 6;
 
-            return View(events);
+            var model = await eventService.GetAllEventsAsync(page, pageSize);
+
+            return View(model);
         }
         [HttpGet]
        public async Task<IActionResult>Add()
