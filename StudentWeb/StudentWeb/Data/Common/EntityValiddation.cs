@@ -24,6 +24,11 @@
             public const int CategoryMinLength = 3;
             public const int CategoryMaxLength = 50;
         }
+        public static class Task
+        {
+            public const int TitleMinLength = 5;
+            public const int TitleMaxLength = 200;
+        }
     }
         
 }

@@ -1,10 +1,9 @@
-﻿
-using StudentWeb.Data.Models;
-using System.ComponentModel.DataAnnotations;
-using static StudentWeb.Data.Common.EntityValiddation.Material;
-
-namespace StudentWeb.Models
+﻿namespace StudentWeb.Models
 {
+    using StudentWeb.Data.Models;
+    using System.ComponentModel.DataAnnotations;
+    using static StudentWeb.Data.Common.EntityValiddation.Material;
+
     public class Material
     {
         public Guid Id { get; set; }

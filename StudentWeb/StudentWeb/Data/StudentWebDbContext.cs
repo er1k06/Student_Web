@@ -14,6 +14,7 @@
         public virtual DbSet<Event> Events { get; set; } = null!;
         public virtual DbSet<Message> Messages { get; set; }
         public DbSet<Material> Materials { get; set; }
+        public DbSet<ToDoTask> ToDoTasks { get; set; }
 
         protected override void OnModelCreating(ModelBuilder builder)
         {

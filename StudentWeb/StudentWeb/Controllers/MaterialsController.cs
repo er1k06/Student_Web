@@ -1,6 +1,5 @@
 ﻿namespace StudentWeb.Controllers
 {
-    using StudentWeb.Services;
     using StudentWeb.ViewModels.Material;
     using Microsoft.AspNetCore.Mvc;
     using System.Security.Claims;
