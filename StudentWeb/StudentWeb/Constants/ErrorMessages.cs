@@ -11,6 +11,12 @@
         public const string EventDescriptionRequired = "Event description is required.";
         public const string EventDateRequired = "Event date is required.";
         public const string EventLocationRequired = "Event location is required.";
+        public const string EventNameMaxLength = "Event name cannot exceed 100 characters.";
+        public const string EventNameMinLength = "Event name must be at least 5 characters long.";
+        public const string EventDescriptionMaxLength = "Event description cannot exceed 500 characters.";
+        public const string EventDescriptionMinLength = "Event description must be at least 10 characters long.";
+        public const string EventLocationMaxLength = "Event location cannot exceed 200 characters.";
+        public const string EventLocationMinLength = "Event location must be at least 5 characters long.";
 
         // Tasks
         public const string TaskTitleRequired = "Task title is required.";
