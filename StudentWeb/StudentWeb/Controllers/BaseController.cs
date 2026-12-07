@@ -19,13 +19,13 @@ namespace StudentWeb.Controllers
         protected bool IsUserAuthenticated =>
             User.Identity?.IsAuthenticated ?? false;
 
-        protected IActionResult HandleServiceResponse(
+        protected IActionResult? HandleServiceResponse(
             ServiceResponse response)
         {
             switch (response.Status)
             {
                 case ServiceResponseStatus.Success:
-                    return RedirectToAction("Index", "Home");
+                    return null;
 
                 case ServiceResponseStatus.NotFound:
                     return NotFound();
@@ -36,38 +36,12 @@ namespace StudentWeb.Controllers
                         ModelState.AddModelError(string.Empty, error);
                     }
 
-                    return BadRequest(ModelState);
+                    return null;
 
                 case ServiceResponseStatus.Unauthorized:
                     return Forbid();
 
-                default:
-                    return StatusCode(500);
-            }
-        }
-
-        protected IActionResult HandleServiceResponse<T>(
-            ServiceResponse<T> response)
-        {
-            switch (response.Status)
-            {
-                case ServiceResponseStatus.Success:
-                    return Ok(response.Data);
-
-                case ServiceResponseStatus.NotFound:
-                    return NotFound();
-
-                case ServiceResponseStatus.ValidationError:
-                    foreach (var error in response.ErrorMessages)
-                    {
-                        ModelState.AddModelError(string.Empty, error);
-                    }
-
-                    return BadRequest(ModelState);
-
-                case ServiceResponseStatus.Unauthorized:
-                    return Forbid();
-
+                case ServiceResponseStatus.GeneralError:
                 default:
                     return StatusCode(500);
             }

@@ -3,7 +3,9 @@ namespace StudentWeb.Services
 {
     using Microsoft.EntityFrameworkCore;
     using StudentWeb.Data;
+    using StudentWeb.Data.Enums;
     using StudentWeb.Data.Models;
+    using StudentWeb.Data.Response;
     using StudentWeb.Services.Interfaces;
     using StudentWeb.ViewModels.Task;
 
@@ -16,9 +18,9 @@ namespace StudentWeb.Services
             this.context = context;
         }
 
-        public async Task<IEnumerable<TaskViewModel>> GetAllTasksAsync(Guid userId)
+        public async Task<ServiceResponse<IEnumerable<TaskViewModel>>> GetAllTasksAsync(Guid userId)
         {
-            return await context.ToDoTasks
+            var tasks = await context.ToDoTasks
                 .Where(t => t.UserId == userId && !t.IsDeleted)
                 .Select(t => new TaskViewModel
                 {
@@ -28,9 +30,30 @@ namespace StudentWeb.Services
                     InProgress = t.InProgress
                 })
                 .ToListAsync();
+
+            return new ServiceResponse<IEnumerable<TaskViewModel>>
+            {
+                Status = ServiceResponseStatus.Success,
+                Data = tasks
+            };
         }
-        public async Task AddTaskAsync(CreateTaskViewModel model, Guid userId)
+
+        public async Task<ServiceResponse> AddTaskAsync(
+            CreateTaskViewModel model,
+            Guid userId)
         {
+            if (string.IsNullOrWhiteSpace(model.Title))
+            {
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.ValidationError,
+                    ErrorMessages = new List<string>
+                    {
+                        "Task title cannot be empty."
+                    }
+                };
+            }
+
             var task = new ToDoTask
             {
                 Id = Guid.NewGuid(),
@@ -43,10 +66,29 @@ namespace StudentWeb.Services
 
             await context.ToDoTasks.AddAsync(task);
             await context.SaveChangesAsync();
+
+            return new ServiceResponse
+            {
+                Status = ServiceResponseStatus.Success
+            };
         }
 
-        public async Task EditTaskAsync(EditTaskViewModel model, Guid userId)
+        public async Task<ServiceResponse> EditTaskAsync(
+            EditTaskViewModel model,
+            Guid userId)
         {
+            if (string.IsNullOrWhiteSpace(model.Title))
+            {
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.ValidationError,
+                    ErrorMessages = new List<string>
+                    {
+                        "Task title cannot be empty."
+                    }
+                };
+            }
+
             var task = await context.ToDoTasks
                 .FirstOrDefaultAsync(t =>
                     t.Id == model.Id &&
@@ -55,7 +97,14 @@ namespace StudentWeb.Services
 
             if (task == null)
             {
-                throw new InvalidOperationException("Task not found.");
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.NotFound,
+                    ErrorMessages = new List<string>
+                    {
+                        "Task not found."
+                    }
+                };
             }
 
             task.Title = model.Title.Trim();
@@ -63,9 +112,16 @@ namespace StudentWeb.Services
             task.InProgress = model.InProgress;
 
             await context.SaveChangesAsync();
+
+            return new ServiceResponse
+            {
+                Status = ServiceResponseStatus.Success
+            };
         }
 
-        public async Task DeleteTaskAsync(Guid id, Guid userId)
+        public async Task<ServiceResponse> DeleteTaskAsync(
+            Guid id,
+            Guid userId)
         {
             var task = await context.ToDoTasks
                 .FirstOrDefaultAsync(t =>
@@ -75,15 +131,27 @@ namespace StudentWeb.Services
 
             if (task == null)
             {
-                throw new InvalidOperationException("Task not found.");
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.NotFound,
+                    ErrorMessages = new List<string>
+                    {
+                        "Task not found."
+                    }
+                };
             }
 
             task.IsDeleted = true;
 
             await context.SaveChangesAsync();
+
+            return new ServiceResponse
+            {
+                Status = ServiceResponseStatus.Success
+            };
         }
 
-        public async Task ChangeTaskStatusAsync(
+        public async Task<ServiceResponse> ChangeTaskStatusAsync(
             Guid id,
             Guid userId,
             bool isDone,
@@ -91,8 +159,14 @@ namespace StudentWeb.Services
         {
             if (isDone && inProgress)
             {
-                throw new ArgumentException(
-                    "A task cannot be completed and in progress at the same time.");
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.ValidationError,
+                    ErrorMessages = new List<string>
+                    {
+                        "A task cannot be completed and in progress at the same time."
+                    }
+                };
             }
 
             var task = await context.ToDoTasks
@@ -103,13 +177,25 @@ namespace StudentWeb.Services
 
             if (task == null)
             {
-                throw new InvalidOperationException("Task not found.");
+                return new ServiceResponse
+                {
+                    Status = ServiceResponseStatus.NotFound,
+                    ErrorMessages = new List<string>
+                    {
+                        "Task not found."
+                    }
+                };
             }
 
             task.IsDone = isDone;
             task.InProgress = inProgress;
 
             await context.SaveChangesAsync();
+
+            return new ServiceResponse
+            {
+                Status = ServiceResponseStatus.Success
+            };
         }
     }
 }

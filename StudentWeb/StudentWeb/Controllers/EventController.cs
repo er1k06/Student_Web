@@ -1,4 +1,5 @@
-﻿namespace StudentWeb.Controllers
+﻿
+namespace StudentWeb.Controllers
 {
     using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
@@ -20,12 +21,20 @@
         {
             const int pageSize = 6;
 
-            var model = await eventService.GetAllEventsAsync(page, pageSize);
+            var response = await eventService.GetAllEventsAsync(page, pageSize);
 
-            return View(model);
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            return View(response.Data);
         }
+
         [HttpGet]
-       public async Task<IActionResult>Add()
+        public IActionResult Add()
         {
             return View();
         }
@@ -39,35 +48,54 @@
                 return View(model);
             }
 
-            await eventService.AddEventAsync(model);
+            var response = await eventService.AddEventAsync(model);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] = "Event added successfully!";
 
             return RedirectToAction(nameof(Index));
         }
+
         [AllowAnonymous]
         [HttpGet]
         public async Task<IActionResult> Details(Guid id)
         {
-            var eventModel = await eventService.GetEventDetailsAsync(id);
+            var response = await eventService.GetEventDetailsAsync(id);
 
-            if (eventModel == null)
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
             {
-                return NotFound();
+                return error;
             }
 
-            return View(eventModel);
+            return View(response.Data);
         }
 
         [HttpGet]
         public async Task<IActionResult> Edit(Guid id)
         {
-            var eventModel = await eventService.GetEventForEditAsync(id);
+            var response = await eventService.GetEventForEditAsync(id);
 
-            if (eventModel == null)
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
             {
-                return NotFound();
+                return error;
             }
 
-            return View(eventModel);
+            return View(response.Data);
         }
 
         [HttpPost]
@@ -79,7 +107,26 @@
                 return View(model);
             }
 
-            await eventService.EditEventAsync(model);
+            var response = await eventService.EditEventAsync(model);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                if (!ModelState.IsValid)
+                {
+                    return View(model);
+                }
+
+                return error;
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
+
+            TempData["SuccessMessage"] = "Event updated successfully!";
 
             return RedirectToAction(nameof(Index));
         }
@@ -88,7 +135,16 @@
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(Guid id)
         {
-            await eventService.DeleteEventAsync(id);
+            var response = await eventService.DeleteEventAsync(id);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            TempData["SuccessMessage"] = "Event deleted successfully!";
 
             return RedirectToAction(nameof(Index));
         }

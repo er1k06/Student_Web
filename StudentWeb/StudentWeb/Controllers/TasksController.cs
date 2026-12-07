@@ -1,11 +1,10 @@
 ﻿
 namespace StudentWeb.Controllers
 {
-    using Microsoft.AspNetCore.Authorization;
     using Microsoft.AspNetCore.Mvc;
-    using System.Security.Claims;
     using StudentWeb.Services.Interfaces;
     using StudentWeb.ViewModels.Task;
+
     public class TasksController : BaseController
     {
         private readonly ITaskService taskService;
@@ -15,61 +14,88 @@ namespace StudentWeb.Controllers
             this.taskService = taskService;
         }
 
-        // GET: Task
+        // GET: Tasks
         [HttpGet]
         public async Task<IActionResult> Index()
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
 
-            var tasks = await taskService.GetAllTasksAsync(userId.Value);
+            var response = await taskService.GetAllTasksAsync(userId);
 
-            return View(tasks);
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            return View(response.Data);
         }
 
-        // POST: Task/Create
+        // POST: Tasks/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(CreateTaskViewModel model)
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
 
             if (!ModelState.IsValid)
             {
-                TempData["ErrorMessage"] = "Please enter a valid task title.";
+                TempData["ErrorMessage"] =
+                    "Please enter a valid task title.";
+
                 return RedirectToAction(nameof(Index));
             }
 
-            await taskService.AddTaskAsync(model, userId.Value);
+            var response = await taskService.AddTaskAsync(model, userId);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            if (!ModelState.IsValid)
+            {
+                TempData["ErrorMessage"] =
+                    string.Join(" ", ModelState.Values
+                        .SelectMany(v => v.Errors)
+                        .Select(e => e.ErrorMessage));
+
+                return RedirectToAction(nameof(Index));
+            }
 
             TempData["SuccessMessage"] = "Task added successfully!";
 
             return RedirectToAction(nameof(Index));
         }
 
-        // GET: Task/Edit/{id}
+        // GET: Tasks/Edit/{id}
         [HttpGet]
         public async Task<IActionResult> Edit(Guid id)
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
 
-            var tasks = await taskService.GetAllTasksAsync(userId.Value);
+            var response = await taskService.GetAllTasksAsync(userId);
 
-            var task = tasks.FirstOrDefault(t => t.Id == id);
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            var task = response.Data?.FirstOrDefault(t => t.Id == id);
 
             if (task == null)
             {
@@ -87,14 +113,12 @@ namespace StudentWeb.Controllers
             return View(model);
         }
 
-        // POST: Task/Edit
+        // POST: Tasks/Edit
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(EditTaskViewModel model)
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
@@ -104,33 +128,50 @@ namespace StudentWeb.Controllers
                 return View(model);
             }
 
-            await taskService.EditTaskAsync(model, userId.Value);
+            var response = await taskService.EditTaskAsync(model, userId);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
+
+            if (!ModelState.IsValid)
+            {
+                return View(model);
+            }
 
             TempData["SuccessMessage"] = "Task updated successfully!";
 
             return RedirectToAction(nameof(Index));
         }
 
-        // POST: Task/Delete/{id}
+        // POST: Tasks/Delete/{id}
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(Guid id)
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
 
-            await taskService.DeleteTaskAsync(id, userId.Value);
+            var response = await taskService.DeleteTaskAsync(id, userId);
+
+            var error = HandleServiceResponse(response);
+
+            if (error != null)
+            {
+                return error;
+            }
 
             TempData["SuccessMessage"] = "Task deleted successfully!";
 
             return RedirectToAction(nameof(Index));
         }
 
-        // POST: Task/ChangeStatus
+        // POST: Tasks/ChangeStatus
         [HttpPost]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> ChangeStatus(
@@ -138,33 +179,25 @@ namespace StudentWeb.Controllers
             bool isDone,
             bool inProgress)
         {
-            var userId = GetUserId();
-
-            if (userId == null)
+            if (!Guid.TryParse(GetUserId, out var userId))
             {
                 return Challenge();
             }
 
-            await taskService.ChangeTaskStatusAsync(
+            var response = await taskService.ChangeTaskStatusAsync(
                 id,
-                userId.Value,
+                userId,
                 isDone,
-                inProgress
-            );
+                inProgress);
 
-            return RedirectToAction(nameof(Index));
-        }
+            var error = HandleServiceResponse(response);
 
-        private Guid? GetUserId()
-        {
-            var userIdValue = User.FindFirstValue(ClaimTypes.NameIdentifier);
-
-            if (Guid.TryParse(userIdValue, out var userId))
+            if (error != null)
             {
-                return userId;
+                return error;
             }
 
-            return null;
+            return RedirectToAction(nameof(Index));
         }
     }
 }
