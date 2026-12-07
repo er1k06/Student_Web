@@ -102,7 +102,7 @@ LINQ
 
 Data querying
 
-xUnit
+NUnit
 
 -
 
@@ -303,7 +303,7 @@ The solution includes a separate StudentWeb.Tests project for unit testing.
 
 The testing setup uses:
 
-xUnit
+NUnit
 
 Entity Framework Core InMemory
 
