@@ -1,5 +1,4 @@
-﻿
-namespace StudentWeb.Services
+﻿namespace StudentWeb.Services
 {
     using Microsoft.EntityFrameworkCore;
     using StudentWeb.Data;

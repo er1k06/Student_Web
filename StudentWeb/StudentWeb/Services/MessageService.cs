@@ -1,12 +1,12 @@
-﻿using Microsoft.EntityFrameworkCore;
-using StudentWeb.Data;
-using StudentWeb.Models;
-using StudentWeb.Services.Interfaces;
-using StudentWeb.ViewModels.Blog;
-using System.Security.Claims;
-
-namespace StudentWeb.Services
+﻿namespace StudentWeb.Services
 {
+    using Microsoft.EntityFrameworkCore;
+    using StudentWeb.Data;
+    using StudentWeb.Models;
+    using StudentWeb.Services.Interfaces;
+    using StudentWeb.ViewModels.Blog;
+    using System.Security.Claims;
+
     public class MessageService : IMessageService
     {
         private readonly StudentWebDbContext context;

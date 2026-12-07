@@ -26,7 +26,8 @@ namespace StudentWeb
                
                 .AddRoles<ApplicationRole>()
                 .AddEntityFrameworkStores<StudentWebDbContext>();
- 
+
+            // Configure cookie settings for authentication
             builder.Services.ConfigureApplicationCookie(options =>
             {
                 options.Cookie.HttpOnly = true;
@@ -38,12 +39,19 @@ namespace StudentWeb
                 options.AccessDeniedPath = "/Identity/Account/AccessDenied";
             });
             builder.Services.AddControllersWithViews();
+            
+            // Add the EventService to the DI container
             builder.Services.AddScoped<IEventService, EventService>();
 
+            // Add the MessageService to the DI container
             builder.Services.AddHttpContextAccessor();
             builder.Services.AddScoped<IMessageService, MessageService>();
-
+            
+            // Add the MaterialService to the DI container
             builder.Services.AddScoped<IMaterialService, MaterialService>();
+            
+            // Add the TaskService to the DI container
+            builder.Services.AddScoped<ITaskService, TaskService>();
 
             var app = builder.Build();
 

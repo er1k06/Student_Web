@@ -1,14 +1,17 @@
-﻿using StudentWeb.ViewModels.Material;
-
-public interface IMaterialService
+﻿namespace StudentWeb.Services.Interfaces
 {
-    Task<IEnumerable<MaterialViewModel>> GetAllMaterialsAsync();
+    using StudentWeb.ViewModels.Material;
 
-    Task<MaterialViewModel?> GetMaterialByIdAsync(Guid id);
+    public interface IMaterialService
+    {
+        Task<IEnumerable<MaterialViewModel>> GetAllMaterialsAsync();
 
-    Task AddMaterialAsync(CreateMaterialViewModel model, Guid uploaderId);
+        Task<MaterialViewModel?> GetMaterialByIdAsync(Guid id);
 
-    Task EditMaterialAsync(EditMaterialViewModel model);
+        Task AddMaterialAsync(CreateMaterialViewModel model, Guid uploaderId);
 
-    Task DeleteMaterialAsync(Guid id);
+        Task EditMaterialAsync(EditMaterialViewModel model);
+
+        Task DeleteMaterialAsync(Guid id);
+    }
 }
