@@ -3,6 +3,7 @@
     using StudentWeb.ViewModels.Material;
     using Microsoft.AspNetCore.Mvc;
     using System.Security.Claims;
+    using StudentWeb.Services.Interfaces;
     public class MaterialsController : BaseController
         {
             private readonly IMaterialService materialService;

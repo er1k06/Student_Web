@@ -29,7 +29,6 @@ namespace StudentWeb.Services
                 })
                 .ToListAsync();
         }
-
         public async Task AddTaskAsync(CreateTaskViewModel model, Guid userId)
         {
             var task = new ToDoTask
