@@ -1,287 +1,252 @@
-🎓 StudentWeb
+# 🎓 StudentWeb
 
-A student-oriented web application designed to help students organize their academic activities, manage tasks, share information, and stay up to date with university events.
+**StudentWeb** is a student-oriented web application designed to help students organize their academic activities, manage personal tasks, share information, and stay up to date with university events.
 
+The application was developed as part of the **ASP.NET Advanced course at SoftUni**, with a focus on ASP.NET Core MVC, clean architecture, service-layer separation, authentication, and unit testing.
 
+---
 
+## 📋 Table of Contents
 
+- [About the Project](#-about-the-project)
+- [Technologies Used](#-technologies-used)
+- [Prerequisites](#-prerequisites)
+- [Getting Started](#-getting-started)
+- [Project Structure](#-project-structure)
+- [Features](#-features)
+- [Usage](#-usage)
+- [Database Setup](#-database-setup)
+- [Configuration](#-configuration)
+- [Testing](#-testing)
+- [Contributing](#-contributing)
+- [License](#-license)
+- [Contact](#-contact)
 
+---
 
+## 📖 About the Project
 
-📋 Table of Contents
+StudentWeb provides students with a centralized platform for managing their academic activities and accessing useful educational information.
 
-About the Project
+The application allows users to:
 
-Technologies Used
+- Manage personal tasks and track their progress.
+- Browse upcoming university events.
+- Create, edit, and share blog posts.
+- Access educational materials.
 
-Prerequisites
+The project follows the **ASP.NET Core MVC architecture** and uses **Entity Framework Core** for database operations.
 
-Getting Started
+It demonstrates practical implementation of several advanced ASP.NET Core concepts, including:
 
-Project Structure
+- Service-layer architecture and separation of concerns.
+- Dependency Injection.
+- Authentication and Authorization.
+- Entity Framework Core Code-First approach.
+- Server-side data validation.
+- Unit testing of business logic.
 
-Features
+---
 
-Usage
+## 🛠️ Technologies Used
 
-Database Setup
+| Technology | Version | Purpose |
+|---|---|---|
+| C# | - | Main programming language |
+| ASP.NET Core MVC | 8.0 | Web application framework |
+| Entity Framework Core | 8.0 | Object-relational mapping |
+| Microsoft SQL Server | - | Relational database |
+| ASP.NET Core Identity | 8.0 | Authentication and user management |
+| Bootstrap | 5.3 | Responsive frontend styling |
+| Razor Views | - | Server-side HTML rendering |
+| LINQ | - | Data querying |
+| NUnit | - | Unit testing |
+| EF Core InMemory | 8.0 | Isolated database testing |
+| Git & GitHub | - | Version control |
 
-Configuration
+---
 
-Testing
+## ✅ Prerequisites
 
-Contributing
+Before running the project, make sure you have installed:
 
-License
+- [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
+- [Visual Studio 2022](https://visualstudio.microsoft.com/) or Visual Studio Code
+- Microsoft SQL Server
+- [SQL Server Management Studio (SSMS)](https://learn.microsoft.com/en-us/ssms/install/install)
+- Git
 
-Contact
+---
 
-📖 About the Project
+## 🚀 Getting Started
 
-StudentWeb is a web application developed as part of the ASP.NET Advanced course at SoftUni.
+Follow these steps to run StudentWeb locally.
 
-The main purpose of the application is to provide students with a centralized platform where they can organize their academic activities and access useful information.
+### 1. Clone the repository
 
-Students can manage personal tasks, explore upcoming university events, publish and read blog posts, and access educational materials. The application follows the ASP.NET Core MVC architecture and uses Entity Framework Core for database operations.
-
-The project focuses on applying advanced ASP.NET Core concepts, including service-layer architecture, dependency injection, authentication, authorization, data validation, and unit testing.
-
-🛠️ Technologies Used
-
-Technology
-
-Version
-
-Purpose
-
-C#
-
--
-
-Main programming language
-
-ASP.NET Core MVC
-
-8.0
-
-Web application framework
-
-Entity Framework Core
-
-8.0
-
-ORM / Database access
-
-SQL Server
-
--
-
-Relational database
-
-ASP.NET Core Identity
-
-8.0
-
-Authentication and user management
-
-Bootstrap
-
-5.3
-
-Responsive frontend styling
-
-Razor Views
-
--
-
-Server-side HTML rendering
-
-LINQ
-
--
-
-Data querying
-
-NUnit
-
--
-
-Unit testing
-
-Git & GitHub
-
--
-
-Version control
-
-✅ Prerequisites
-
-Make sure you have the following installed before running the project:
-
-.NET SDK 8.0
-
-Visual Studio 2022 or VS Code
-
-SQL Server
-
-SQL Server Management Studio
-
-Git
-
-🚀 Getting Started
-
-Follow these steps to get the project running locally.
-
-1. Clone the repository
-
+```bash
 git clone https://github.com/er1k06/StudentWeb.git
 cd StudentWeb
+```
 
-2. Restore dependencies
+### 2. Restore dependencies
 
+```bash
 dotnet restore
+```
 
-3. Configure the database connection
+### 3. Configure the database connection
 
-Update the connection string in appsettings.json or appsettings.Development.json according to your local SQL Server configuration.
+Update the `SqlServerDev` connection string in `appsettings.json` or `appsettings.Development.json` to match your local SQL Server configuration.
 
-4. Apply database migrations
+### 4. Apply database migrations
 
+```bash
 dotnet ef database update
+```
 
-5. Run the application
+If the EF Core CLI tool is not installed, install it using:
 
+```bash
+dotnet tool install --global dotnet-ef
+```
+
+### 5. Run the application
+
+```bash
 dotnet run
+```
 
 Open the HTTPS URL displayed in the terminal to access StudentWeb.
 
-📁 Project Structure
+---
 
+## 📁 Project Structure
+
+The solution follows a layered structure to separate application responsibilities.
+
+```text
 StudentWeb/
 │
 ├── StudentWeb/
-│   ├── Controllers/           # MVC Controllers
+│   │
+│   ├── Controllers/             # MVC controllers
+│   │
 │   ├── Data/
-│   │   ├── Models/            # Database entities
-│   │   ├── Enums/             # Application enums
-│   │   ├── Response/          # Shared service responses
+│   │   ├── Models/              # Database entities
+│   │   ├── Enums/               # Application enumerations
+│   │   ├── Response/            # Shared service responses
 │   │   └── StudentWebDbContext.cs
 │   │
 │   ├── Services/
-│   │   ├── Interfaces/        # Service contracts
-│   │   └── ...                # Business logic
+│   │   ├── Interfaces/          # Service contracts
+│   │   └── ...                  # Business logic
 │   │
-│   ├── ViewModels/            # View-specific models
-│   ├── Views/                 # Razor Views
-│   ├── wwwroot/               # CSS, JavaScript and images
-│   ├── Migrations/            # EF Core migrations
-│   ├── appsettings.json       # Application configuration
-│   └── Program.cs             # Application entry point
+│   ├── ViewModels/              # View-specific models
+│   │
+│   ├── Views/                   # Razor views
+│   │
+│   ├── wwwroot/                 # CSS, JavaScript and images
+│   │
+│   ├── Migrations/              # EF Core migrations
+│   │
+│   ├── appsettings.json         # Application configuration
+│   └── Program.cs               # Application entry point
 │
-├── StudentWeb.Tests/          # Unit test project
+├── StudentWeb.Tests/            # Unit test project
 │
 └── README.md
+```
 
-✨ Features
+---
 
-User Management
+## ✨ Features
 
-User registration and login using ASP.NET Core Identity.
+### 👤 User Management
 
-Authenticated access to protected application features.
+- User registration and login using ASP.NET Core Identity.
+- Authenticated access to protected application features.
+- Role-based authorization support.
 
-Role-based authorization support.
+### 📋 Task Management
 
-Task Management
+- Create personal tasks.
+- Edit existing tasks.
+- Delete tasks.
+- Track task progress and completion status.
+- Associate tasks with individual user accounts.
 
-Create personal tasks.
+### 📅 Events
 
-Edit existing tasks.
+- Browse upcoming university events.
+- View detailed event information.
+- Create, edit, and delete events.
+- Upload event images.
+- Paginated event listings.
 
-Delete tasks.
+### 📝 Blog
 
-Track task progress and completion status.
+- Browse blog posts and messages.
+- Share information with other students.
+- Read content published by other users.
 
-Tasks are associated with individual users.
+### 📚 Educational Materials
 
-Events
+- Dedicated section for educational materials.
+- Centralized access to useful learning resources.
 
-Browse upcoming university events.
+### 🏗️ Architecture & Security
 
-View detailed event information.
+- ASP.NET Core MVC architecture.
+- Service and Interface pattern.
+- Dependency Injection.
+- Entity Framework Core Code-First approach.
+- Server-side validation.
+- Anti-forgery protection for form submissions.
+- User-specific data access and authorization.
 
-Create, edit, and delete events.
+---
 
-Upload event images.
-
-Paginated event listing.
-
-Blog
-
-Browse blog posts and messages.
-
-Share information with other students.
-
-Educational Materials
-
-Dedicated section for educational materials.
-
-Designed to provide students with access to useful learning resources.
-
-Architecture and Security
-
-ASP.NET Core MVC architecture.
-
-Service and Interface pattern.
-
-Dependency Injection.
-
-Entity Framework Core Code-First approach.
-
-Server-side validation.
-
-Anti-forgery protection for form submissions.
-
-User-specific data access.
-
-💻 Usage
+## 💻 Usage
 
 After launching the application:
 
-Register a new account or log in.
-
-Navigate through the main navigation menu.
-
-Open the Tasks section to manage personal tasks.
-
-Visit Events to browse upcoming events.
-
-Explore the Blog section to read and share information.
-
-Visit Materials to access educational resources.
+1. Register a new account or log in.
+2. Navigate through the main navigation menu.
+3. Open the **Tasks** section to manage personal tasks.
+4. Visit **Events** to browse upcoming university events.
+5. Explore the **Blog** section to read and share information.
+6. Visit **Materials** to access educational resources.
 
 Some functionality may require an authenticated account.
 
-🗄️ Database Setup
+---
 
-StudentWeb uses Entity Framework Core with a Code-First approach and Microsoft SQL Server.
+## 🗄️ Database Setup
 
-The database schema is managed through EF Core migrations.
+StudentWeb uses **Entity Framework Core** with a **Code-First approach** and Microsoft SQL Server.
 
-To apply existing migrations:
+The database schema is managed through Entity Framework Core migrations.
 
+To apply all existing migrations, run:
+
+```bash
 dotnet ef database update
+```
 
 The application uses a configured SQL Server connection string.
 
 Initial application data, including events, can be populated through database seeding.
 
-⚙️ Configuration
+---
 
-The database connection is configured in appsettings.json.
+## ⚙️ Configuration
 
-Example:
+The database connection is configured in `appsettings.json`.
 
+Example configuration:
+
+```json
 {
   "ConnectionStrings": {
     "SqlServerDev": "YOUR_SQL_SERVER_CONNECTION_STRING"
@@ -294,41 +259,55 @@ Example:
   },
   "AllowedHosts": "*"
 }
+```
 
-Important: Never commit passwords, API keys, or other sensitive configuration values to source control. Use user secrets or environment variables for local development.
+**Important:** Never commit passwords, API keys, or other sensitive configuration values to source control.
 
-🧪 Testing
+For local development, consider using:
 
-The solution includes a separate StudentWeb.Tests project for unit testing.
+- .NET User Secrets.
+- Environment variables.
+
+---
+
+## 🧪 Testing
+
+The solution includes a separate `StudentWeb.Tests` project for unit testing.
 
 The testing setup uses:
 
-NUnit
+- **NUnit** – testing framework.
+- **Entity Framework Core InMemory** – isolated database contexts.
+- **Service-layer testing** – testing business logic independently from the web application.
 
-Entity Framework Core InMemory
+The goal is to achieve at least **65% business logic test coverage**, as required by the course assignment.
 
-Isolated database contexts for tests
+To execute the tests, run:
 
-The goal is to test service-layer business logic independently from the web application and achieve at least 65% business logic test coverage, as required by the course assignment.
-
-Run the tests using:
-
+```bash
 dotnet test
+```
 
-🤝 Contributing
+---
 
-This project was developed as an individual educational project.
+## 🤝 Contributing
 
-Suggestions and feedback are welcome.
+StudentWeb was developed as an individual educational project.
 
-📄 License
+Suggestions, feedback, and improvement ideas are welcome.
 
-This project is intended for educational purposes as part of the SoftUni ASP.NET Advanced course.
+---
 
-📬 Contact
+## 📄 License
 
-GitHub: er1k06
+This project is intended for educational purposes and was developed as part of the **ASP.NET Advanced course at SoftUni**.
 
-Project Repository: StudentWeb
+---
+
+## 📬 Contact
+
+**GitHub:** [@er1k06](https://github.com/er1k06)
+
+**Repository:** [StudentWeb](https://github.com/er1k06/StudentWeb)
 
 Developed as part of the ASP.NET Advanced course at SoftUni.
